@@ -20,6 +20,37 @@ function createGlowTexture(colors) {
   return new THREE.CanvasTexture(canvas);
 }
 
+function createDiamondStarTexture() {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const cx = size / 2;
+
+  const halo = ctx.createRadialGradient(cx, cx, 0, cx, cx, cx * 0.72);
+  halo.addColorStop(0, 'rgba(255, 252, 238, 0.95)');
+  halo.addColorStop(0.22, 'rgba(250, 218, 146, 0.55)');
+  halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = halo;
+  ctx.fillRect(0, 0, size, size);
+
+  // Crisp 4-point royal diamond star glint
+  ctx.fillStyle = '#fff9e6';
+  ctx.beginPath();
+  ctx.moveTo(cx, 8);
+  ctx.quadraticCurveTo(cx + 3, cx - 3, size - 8, cx);
+  ctx.quadraticCurveTo(cx + 3, cx + 3, cx, size - 8);
+  ctx.quadraticCurveTo(cx - 3, cx + 3, 8, cx);
+  ctx.quadraticCurveTo(cx - 3, cx - 3, cx, 8);
+  ctx.closePath();
+  ctx.fill();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 const ThreeScene = forwardRef(function ThreeScene(
   { stage, sealBroken, onMaskClick, onUnlockComplete },
   ref
@@ -310,87 +341,88 @@ const ThreeScene = forwardRef(function ThreeScene(
       }
     };
 
-    const fireworkCount = 420;
-    const fireworkPalette = [0xffdf8c, 0xfff5d4, 0xf5be58, 0xff6e8e, 0xd4af5f];
-    const fireworkPositions = new Float32Array(fireworkCount * 3);
-    const fireworkColors = new Float32Array(fireworkCount * 3);
-    for (let i = 0; i < fireworkCount; i++) {
-      fireworkPositions[i * 3] = 0;
-      fireworkPositions[i * 3 + 1] = 99;
-      fireworkPositions[i * 3 + 2] = 0;
-      const col = new THREE.Color(fireworkPalette[i % fireworkPalette.length]);
-      fireworkColors[i * 3] = col.r;
-      fireworkColors[i * 3 + 1] = col.g;
-      fireworkColors[i * 3 + 2] = col.b;
+    // Elegant Celebration Particles: 3D Metallic Gold & Velvet Crimson Foil Ribbons + Crisp 4-Point Diamond Glints
+    const ribbonCount = 84;
+    const ribbonPalette = [0xf2cf7e, 0xfff0c4, 0xd8a84e, 0x9e1230, 0xc72848];
+    const ribbonGeo = new THREE.PlaneGeometry(0.16, 0.044);
+    const ribbonMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      envMap: crownEnvTexture,
+      envMapIntensity: 1.8,
+      metalness: 0.78,
+      roughness: 0.24,
+      side: THREE.DoubleSide,
+    });
+    const goldRibbons = new THREE.InstancedMesh(ribbonGeo, ribbonMat, ribbonCount);
+    const dummy = new THREE.Object3D();
+    const ribbonData = [];
+    for (let i = 0; i < ribbonCount; i++) {
+      goldRibbons.setColorAt(i, new THREE.Color(ribbonPalette[i % ribbonPalette.length]));
+      ribbonData.push({
+        p: new THREE.Vector3(0, 99, 0),
+        v: new THREE.Vector3(),
+        r: new THREE.Vector3(Math.random() * 6, Math.random() * 6, Math.random() * 6),
+        w: new THREE.Vector3(1.5 + Math.random() * 2.5, 2 + Math.random() * 3, 1 + Math.random() * 2),
+        phase: Math.random() * Math.PI * 2,
+      });
+      dummy.position.set(0, 99, 0);
+      dummy.updateMatrix();
+      goldRibbons.setMatrixAt(i, dummy.matrix);
     }
-    const fireworkGeo = new THREE.BufferGeometry();
-    fireworkGeo.setAttribute('position', new THREE.BufferAttribute(fireworkPositions, 3));
-    fireworkGeo.setAttribute('color', new THREE.BufferAttribute(fireworkColors, 3));
-    const fireworkMat = new THREE.PointsMaterial({
-      size: 0.14,
-      map: flameTexture,
-      vertexColors: true,
+    goldRibbons.frustumCulled = false;
+    goldRibbons.visible = false;
+    scene.add(goldRibbons);
+
+    const diamondTexture = createDiamondStarTexture();
+    const diamondCount = 85;
+    const diamondPositions = new Float32Array(diamondCount * 3);
+    const diamondData = Array.from({ length: diamondCount }, (_, i) => {
+      diamondPositions[i * 3] = 0;
+      diamondPositions[i * 3 + 1] = 99;
+      diamondPositions[i * 3 + 2] = 0;
+      return {
+        p: new THREE.Vector3(0, 99, 0),
+        v: new THREE.Vector3(),
+        phase: Math.random() * Math.PI * 2,
+      };
+    });
+    const diamondGeo = new THREE.BufferGeometry();
+    diamondGeo.setAttribute('position', new THREE.BufferAttribute(diamondPositions, 3));
+    const diamondMat = new THREE.PointsMaterial({
+      size: 0.26,
+      map: diamondTexture,
+      color: 0xffecc0,
       transparent: true,
-      opacity: 0.94,
+      opacity: 0.9,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     });
-    const fireworks = new THREE.Points(fireworkGeo, fireworkMat);
-    fireworks.frustumCulled = false;
-    fireworks.visible = false;
-    scene.add(fireworks);
+    const diamondStars = new THREE.Points(diamondGeo, diamondMat);
+    diamondStars.frustumCulled = false;
+    diamondStars.visible = false;
+    scene.add(diamondStars);
 
-    const fireworkData = Array.from({ length: fireworkCount }, () => ({
-      p: new THREE.Vector3(0, 99, 0),
-      v: new THREE.Vector3(),
-      delay: 0,
-      life: 0,
-      maxLife: 2.6,
-      isEmber: false,
-    }));
-
-    let fireworksOn = false;
+    let celebrationOn = false;
     let finaleMode = false;
 
-    const launchSalvo = (startIdx, count, cx, cy, cz, delayBase, spreadSpeed) => {
-      for (let k = 0; k < count && startIdx + k < fireworkCount; k++) {
-        const d = fireworkData[startIdx + k];
-        d.p.set(cx, cy, cz);
-        const phi = Math.acos(2 * Math.random() - 1);
-        const theta = Math.random() * Math.PI * 2;
-        const spd = spreadSpeed * (0.48 + Math.random() * 0.72);
-        d.v.set(
-          Math.sin(phi) * Math.cos(theta) * spd,
-          Math.cos(phi) * spd * 0.85 + 1.15,
-          Math.sin(phi) * Math.sin(theta) * spd * 0.45
-        );
-        d.delay = delayBase + Math.random() * 0.08;
-        d.life = 0;
-        d.maxLife = 2.4 + Math.random() * 1.1;
-        d.isEmber = false;
-      }
-    };
-
-    const burstFireworks = () => {
+    const triggerRoyalCelebration = () => {
       finaleMode = true;
-      fireworksOn = true;
-      fireworks.visible = true;
+      celebrationOn = true;
+      goldRibbons.visible = true;
+      diamondStars.visible = true;
 
-      // Three staggered golden-ruby royal firework bursts framing the cake
-      launchSalvo(0, 120, 0, 1.55, -1.5, 0.0, 3.3);
-      launchSalvo(120, 110, -2.05, 1.25, -1.35, 0.45, 2.9);
-      launchSalvo(230, 110, 2.05, 1.25, -1.35, 0.88, 2.9);
+      ribbonData.forEach((d, i) => {
+        const sideSpread = i % 5 === 0 ? (Math.random() - 0.5) * 4.5 : (i % 2 === 0 ? -1 : 1) * (1.2 + Math.random() * 2.8);
+        d.p.set(sideSpread, 2.2 + Math.random() * 2.4, -1.6 + Math.random() * 1.9);
+        d.v.set((Math.random() - 0.5) * 0.45, -0.55 - Math.random() * 0.55, (Math.random() - 0.5) * 0.2);
+      });
 
-      // Continuous rising champagne-gold celebratory embers
-      for (let i = 340; i < fireworkCount; i++) {
-        const d = fireworkData[i];
-        d.p.set((Math.random() - 0.5) * 6.4, -2.5 + Math.random() * 2.2, -1.4 + Math.random() * 1.6);
-        d.v.set((Math.random() - 0.5) * 0.35, 0.75 + Math.random() * 0.85, 0);
-        d.delay = 0.2 + Math.random() * 1.4;
-        d.life = 0;
-        d.maxLife = 3.5;
-        d.isEmber = true;
-      }
+      diamondData.forEach((d, i) => {
+        const ang = (i / diamondCount) * Math.PI * 2;
+        const rad = 1.6 + Math.random() * 2.2;
+        d.p.set(Math.cos(ang) * rad, -2.0 + Math.random() * 4.4, -1.5 + Math.random() * 1.4);
+        d.v.set((Math.random() - 0.5) * 0.14, 0.22 + Math.random() * 0.34, 0);
+      });
     };
 
     const pointer = { x: 0, y: 0 };
@@ -419,17 +451,10 @@ const ThreeScene = forwardRef(function ThreeScene(
         p.s.material.dispose();
       });
       finaleMode = false;
-      fireworksOn = false;
-      fireworks.visible = false;
+      celebrationOn = false;
+      goldRibbons.visible = false;
+      diamondStars.visible = false;
       cake.position.y = 0.16;
-      const posAttr = fireworkGeo.attributes.position;
-      fireworkData.forEach((d, i) => {
-        d.p.set(0, 99, 0);
-        d.delay = 0;
-        d.life = 0;
-        posAttr.setXYZ(i, 0, 99, 0);
-      });
-      posAttr.needsUpdate = true;
     };
 
     const syncStage = (nextStage) => {
@@ -442,7 +467,7 @@ const ThreeScene = forwardRef(function ThreeScene(
       crestLight.visible = nextStage === 1;
       rimLight.color.setHex(nextStage === 0 ? 0xffc87a : 0xb01030);
       stars.material.opacity = nextStage === 0 ? 0.92 : 0.12;
-      cake.visible = nextStage === 4;
+      cake.visible = nextStage === 3;
       if (flashRef.current) {
         flashRef.current.style.opacity = '0';
       }
@@ -456,20 +481,21 @@ const ThreeScene = forwardRef(function ThreeScene(
         maskRight.rotation.y = 0;
         innerGlow.material.opacity = 0;
       }
-      if (nextStage !== 4) {
+      if (nextStage !== 3) {
         clearBlowTimeouts();
         finaleMode = false;
-        fireworksOn = false;
-        fireworks.visible = false;
+        celebrationOn = false;
+        goldRibbons.visible = false;
+        diamondStars.visible = false;
       }
       camera.position.set(
         0,
-        nextStage === 4 ? 0.24 : 0,
-        nextStage === 4 ? 6.68 : nextStage === 0 ? 5.5 : 6
+        nextStage === 3 ? 0.24 : 0,
+        nextStage === 3 ? 6.68 : nextStage === 0 ? 5.5 : 6
       );
-      camera.lookAt(0, nextStage === 4 ? 0.10 : 0, 0);
+      camera.lookAt(0, nextStage === 3 ? 0.10 : 0, 0);
       sanctuaryBackdrop.syncLayout(nextStage, camera);
-      if (nextStage === 4) {
+      if (nextStage === 3) {
         resetCake();
       }
     };
@@ -493,7 +519,7 @@ const ThreeScene = forwardRef(function ThreeScene(
       });
 
       const finishId = setTimeout(() => {
-        burstFireworks();
+        triggerRoyalCelebration();
         audioEngine.playCelebrationChord();
         onDone?.();
       }, candles.length * 380 + 700);
@@ -574,7 +600,7 @@ const ThreeScene = forwardRef(function ThreeScene(
       stars.rotation.y += dt * 0.02;
       stars.position.y = Math.sin(t * 0.3) * 0.2;
 
-      sanctuaryBackdrop.update(t, dt, pointer);
+      sanctuaryBackdrop.update(t, dt, pointer, camera);
 
       if (stageRef.current === 0) {
         mistSprites.forEach((m) => {
@@ -643,7 +669,7 @@ const ThreeScene = forwardRef(function ThreeScene(
         posAttr.needsUpdate = true;
       }
 
-      if (stageRef.current === 4) {
+      if (stageRef.current === 3) {
         const targetCakeY = finaleMode ? -0.34 : 0.16;
         const targetCamZ = finaleMode ? 7.62 : 6.68;
         cake.position.y += (targetCakeY - cake.position.y) * 0.05;
@@ -694,53 +720,35 @@ const ThreeScene = forwardRef(function ThreeScene(
         }
       }
 
-      if (fireworksOn && stageRef.current === 4) {
-        const posAttr = fireworkGeo.attributes.position;
-        for (let i = 0; i < fireworkCount; i++) {
-          const d = fireworkData[i];
-          if (d.delay > 0) {
-            d.delay -= dt;
-            posAttr.setXYZ(i, 0, 99, 0);
-            continue;
+      if (celebrationOn && stageRef.current === 3) {
+        ribbonData.forEach((d, i) => {
+          d.p.y += d.v.y * dt;
+          d.p.x += (d.v.x + Math.sin(t * 1.4 + d.phase) * 0.28) * dt;
+          d.p.z += Math.cos(t * 1.2 + d.phase) * 0.14 * dt;
+          d.r.x += d.w.x * dt;
+          d.r.y += d.w.y * dt;
+          d.r.z += d.w.z * dt;
+          if (d.p.y < -2.65) {
+            d.p.set((Math.random() - 0.5) * 6.2, 2.8 + Math.random() * 0.8, -1.6 + Math.random() * 1.9);
           }
-          if (d.isEmber) {
-            d.p.y += d.v.y * dt;
-            d.p.x += (d.v.x + Math.sin(t * 2.2 + i) * 0.22) * dt;
-            if (d.p.y > 3.1) {
-              d.p.set((Math.random() - 0.5) * 6.4, -2.5, -1.4 + Math.random() * 1.6);
-            }
-            posAttr.setXYZ(i, d.p.x, d.p.y, d.p.z);
-          } else {
-            d.life += dt;
-            if (d.life < d.maxLife) {
-              d.v.y -= 2.15 * dt;
-              d.v.multiplyScalar(1 - 1.05 * dt);
-              d.p.addScaledVector(d.v, dt);
-              posAttr.setXYZ(i, d.p.x, d.p.y, d.p.z);
-            } else if (finaleMode) {
-              // Relaunch gentle celebration sparkle clusters periodically
-              const slot = i % 3;
-              const cx = slot === 0 ? 0 : slot === 1 ? -2.05 : 2.05;
-              const cy = slot === 0 ? 1.6 : 1.3;
-              d.p.set(cx, cy, -1.45);
-              const phi = Math.acos(2 * Math.random() - 1);
-              const theta = Math.random() * Math.PI * 2;
-              const spd = (slot === 0 ? 2.9 : 2.5) * (0.45 + Math.random() * 0.65);
-              d.v.set(
-                Math.sin(phi) * Math.cos(theta) * spd,
-                Math.cos(phi) * spd * 0.8 + 0.95,
-                Math.sin(phi) * Math.sin(theta) * spd * 0.4
-              );
-              d.life = 0;
-              d.delay = 0.25 + Math.random() * 0.45;
-              posAttr.setXYZ(i, 0, 99, 0);
-            } else {
-              posAttr.setXYZ(i, 0, 99, 0);
-            }
+          dummy.position.copy(d.p);
+          dummy.rotation.set(d.r.x, d.r.y, d.r.z);
+          dummy.updateMatrix();
+          goldRibbons.setMatrixAt(i, dummy.matrix);
+        });
+        goldRibbons.instanceMatrix.needsUpdate = true;
+
+        const dAttr = diamondGeo.attributes.position;
+        diamondData.forEach((d, i) => {
+          d.p.y += d.v.y * dt;
+          d.p.x += Math.sin(t * 1.1 + d.phase) * 0.08 * dt;
+          if (d.p.y > 2.85) {
+            d.p.y = -2.35;
           }
-        }
-        posAttr.needsUpdate = true;
-        fireworkMat.opacity = 0.78 + Math.sin(t * 6.5) * 0.16;
+          dAttr.setXYZ(i, d.p.x, d.p.y, d.p.z);
+        });
+        dAttr.needsUpdate = true;
+        diamondMat.opacity = 0.65 + Math.sin(t * 3.8) * 0.24;
       }
 
       renderer.render(scene, camera);
@@ -769,6 +777,7 @@ const ThreeScene = forwardRef(function ThreeScene(
       crownEnvTexture.dispose();
       revealAuraTexture.dispose();
       flameTexture.dispose();
+      diamondTexture.dispose();
       smokeTexture.dispose();
       disposeCake();
       sanctuaryBackdrop.dispose();

@@ -51,60 +51,41 @@ function drawCornerFlourish(ctx, x, y, sx, sy, goldGrad) {
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
-  // Symmetrical Louis-XIV / Royal Court corner crest (double mitered frame + radiating fan)
-  ctx.lineWidth = 2.2;
+  // French Empire / Luxury Gala concave corner notch + sculpted diamond rosette
+  ctx.lineWidth = 2.0;
   ctx.beginPath();
-  ctx.moveTo(0, 74);
-  ctx.lineTo(0, 0);
-  ctx.lineTo(74, 0);
+  ctx.moveTo(0, 66);
+  ctx.lineTo(0, 26);
+  ctx.arc(0, 0, 26, Math.PI * 0.5, 0, true);
+  ctx.lineTo(66, 0);
   ctx.stroke();
 
-  ctx.lineWidth = 1.4;
+  ctx.lineWidth = 1.2;
   ctx.beginPath();
-  ctx.moveTo(9, 64);
-  ctx.lineTo(9, 9);
-  ctx.lineTo(64, 9);
+  ctx.moveTo(8, 54);
+  ctx.lineTo(8, 30);
+  ctx.arc(0, 0, 31, Math.PI * 0.42, 0.08, true);
+  ctx.lineTo(54, 8);
   ctx.stroke();
 
-  // Quarter-circle concentric fan arcs bridging the corner cleanly
-  ctx.beginPath();
-  ctx.arc(0, 0, 38, 0, Math.PI * 0.5);
-  ctx.stroke();
-
-  ctx.lineWidth = 1.1;
-  ctx.beginPath();
-  ctx.arc(0, 0, 48, 0.08, Math.PI * 0.5 - 0.08);
-  ctx.stroke();
-
-  // Five crisp radiating golden fleur-de-lis petals inside the fan (45° symmetry)
-  [0.18, 0.48, 0.785, 1.09, 1.39].forEach((ang, idx) => {
-    const isCenter = idx === 2;
-    const len = isCenter ? 32 : idx % 2 === 1 ? 26 : 21;
-    const wid = isCenter ? 4.8 : 3.4;
-    ctx.save();
-    ctx.rotate(ang);
+  // Delicate 4-petal sculpted diamond rosette nested in the corner
+  ctx.save();
+  ctx.translate(12, 12);
+  ctx.rotate(Math.PI * 0.25);
+  for (let i = 0; i < 4; i++) {
+    ctx.rotate(Math.PI * 0.5);
     ctx.beginPath();
-    ctx.moveTo(10, 0);
-    ctx.quadraticCurveTo(10 + len * 0.55, wid, 10 + len, 0);
-    ctx.quadraticCurveTo(10 + len * 0.55, -wid, 10, 0);
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(3.2, -5.5, 0, -11);
+    ctx.quadraticCurveTo(-3.2, -5.5, 0, 0);
     ctx.fill();
-    ctx.restore();
-  });
+  }
+  drawPearl(ctx, 0, 0, 3.2);
+  ctx.restore();
 
-  // Clean pearl cabochon at corner pivot + delicate diamond endpoints
-  drawPearl(ctx, 9, 9, 4.4);
-  [
-    [76, 0],
-    [0, 76],
-  ].forEach(([dx, dy]) => {
-    ctx.beginPath();
-    ctx.moveTo(dx, dy - 4);
-    ctx.lineTo(dx + 4, dy);
-    ctx.lineTo(dx, dy + 4);
-    ctx.lineTo(dx - 4, dy);
-    ctx.closePath();
-    ctx.fill();
-  });
+  // Subtle seed pearls along arm ends
+  drawPearl(ctx, 68, 0, 2.2);
+  drawPearl(ctx, 0, 68, 2.2);
 
   ctx.restore();
 }
@@ -136,100 +117,67 @@ function drawRoyalCrown(ctx, cx, cy, scale, goldGrad) {
   ctx.translate(cx, cy);
   ctx.scale(scale, scale);
 
-  // Soft warm golden backlight aura behind the diadem
-  const aura = ctx.createRadialGradient(0, -10, 6, 0, -10, 88);
-  aura.addColorStop(0, 'rgba(255, 222, 152, 0.28)');
-  aura.addColorStop(0.6, 'rgba(180, 32, 68, 0.12)');
+  // Soft warm golden glow behind the openwork tiara
+  const aura = ctx.createRadialGradient(0, -10, 4, 0, -10, 76);
+  aura.addColorStop(0, 'rgba(255, 228, 166, 0.24)');
   aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = aura;
   ctx.beginPath();
-  ctx.arc(0, -10, 88, 0, Math.PI * 2);
+  ctx.arc(0, -10, 76, 0, Math.PI * 2);
   ctx.fill();
 
-  // Subtle crimson velvet cushion peeking behind the filigree arches
-  const velGrad = ctx.createRadialGradient(0, 2, 4, 0, 8, 44);
-  velGrad.addColorStop(0, '#8d112d');
-  velGrad.addColorStop(1, '#30020d');
-  ctx.fillStyle = velGrad;
-  ctx.beginPath();
-  ctx.ellipse(0, 10, 34, 22, 0, Math.PI, Math.PI * 2);
-  ctx.fill();
-
-  // Ornate gothic openwork filigree arches & fleur-de-lis spires
   ctx.strokeStyle = goldGrad;
   ctx.fillStyle = goldGrad;
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
 
-  // Inner delicate trefoil lace arches
+  // Delicate Parisian openwork filigree tiara (zero heavy red blob)
   ctx.lineWidth = 2.0;
   ctx.beginPath();
-  ctx.moveTo(-42, 14);
-  ctx.quadraticCurveTo(-28, -14, -14, 10);
-  ctx.quadraticCurveTo(0, -28, 14, 10);
-  ctx.quadraticCurveTo(28, -14, 42, 14);
+  ctx.moveTo(-42, 13);
+  ctx.quadraticCurveTo(-46, -6, -42, -16);
+  ctx.quadraticCurveTo(-30, -4, -22, 11);
+  ctx.quadraticCurveTo(-18, -16, -21, -26);
+  ctx.quadraticCurveTo(-10, -8, 0, -38);
+  ctx.quadraticCurveTo(10, -8, 21, -26);
+  ctx.quadraticCurveTo(18, -16, 22, 11);
+  ctx.quadraticCurveTo(30, -4, 42, -16);
+  ctx.quadraticCurveTo(46, -6, 42, 13);
   ctx.stroke();
 
-  // Outer sculpted crown silhouette & arched ribs
-  ctx.lineWidth = 3.2;
+  // Slender inner lattice scrolls
+  ctx.lineWidth = 1.3;
   ctx.beginPath();
-  ctx.moveTo(-46, 15);
-  ctx.bezierCurveTo(-54, -8, -58, -18, -56, -24);
-  ctx.bezierCurveTo(-42, -16, -34, -2, -28, 7);
-  ctx.bezierCurveTo(-30, -14, -29, -24, -27, -31);
-  ctx.bezierCurveTo(-18, -16, -12, -2, -9, 6);
-  ctx.bezierCurveTo(-9, -20, -4, -36, 0, -46);
-  ctx.bezierCurveTo(4, -36, 9, -20, 9, 6);
-  ctx.bezierCurveTo(12, -2, 18, -16, 27, -31);
-  ctx.bezierCurveTo(29, -24, 30, -14, 28, 7);
-  ctx.bezierCurveTo(34, -2, 42, -16, 56, -24);
-  ctx.bezierCurveTo(58, -18, 54, -8, 46, 15);
+  ctx.moveTo(-32, 12);
+  ctx.quadraticCurveTo(-21, -6, -10, 12);
+  ctx.quadraticCurveTo(0, -16, 10, 12);
+  ctx.quadraticCurveTo(21, -6, 32, 12);
   ctx.stroke();
 
-  // Central fleur-de-lis filigree petals
-  ctx.lineWidth = 2.2;
+  // Fine slender gold circlet base
+  ctx.lineWidth = 2.6;
   ctx.beginPath();
-  ctx.moveTo(0, 8);
-  ctx.lineTo(0, -42);
-  ctx.moveTo(0, -22);
-  ctx.quadraticCurveTo(-11, -30, -10, -20);
-  ctx.moveTo(0, -22);
-  ctx.quadraticCurveTo(11, -30, 10, -20);
+  ctx.moveTo(-44, 14);
+  ctx.quadraticCurveTo(0, 20, 44, 14);
   ctx.stroke();
 
-  // Sculpted double-rimmed royal diadem band
-  ctx.fillStyle = goldGrad;
-  ctx.beginPath();
-  ctx.moveTo(-48, 14);
-  ctx.quadraticCurveTo(0, 21, 48, 14);
-  ctx.lineTo(50, 26);
-  ctx.quadraticCurveTo(0, 33, -50, 26);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.strokeStyle = 'rgba(84, 48, 12, 0.55)';
   ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(-45, 20);
+  ctx.quadraticCurveTo(0, 26, 45, 20);
   ctx.stroke();
 
-  // Luminous pearl finials atop spires + beaded band pearls
+  // Graduated luminous pearl tips
   [
-    [-56, -26, 3.8],
-    [-27, -34, 4.4],
-    [0, -50, 6.0],
-    [27, -34, 4.4],
-    [56, -26, 3.8],
+    [-42, -18, 2.8],
+    [-21, -28, 3.3],
+    [0, -41, 4.6],
+    [21, -28, 3.3],
+    [42, -18, 2.8],
   ].forEach(([px, py, r]) => drawPearl(ctx, px, py, r));
 
-  for (let b = -38; b <= 38; b += 9.5) {
-    const curveY = 17.5 + (1 - (b / 48) ** 2) * 3.5;
-    drawPearl(ctx, b, curveY, 2.1);
-  }
-
-  // Faceted crimson rubies in bezel settings along band & central fleur-de-lis
-  drawRubyGem(ctx, 0, -20, 4.6, 6.2);
-  drawRubyGem(ctx, 0, 23, 5.2, 4.0);
-  drawRubyGem(ctx, -24, 21.5, 4.0, 3.2);
-  drawRubyGem(ctx, 24, 21.5, 4.0, 3.2);
+  // Subtle ruby accent in the center of the circlet
+  drawRubyGem(ctx, 0, 18.5, 3.8, 3.0);
 
   ctx.restore();
 }
@@ -389,40 +337,36 @@ function renderKeepsakeCardCanvas(card, maskImg) {
 
   drawRoyalCrown(ctx, W * 0.5, 174, 1.12, goldGrad);
 
-  // 5. Kicker, Calligraphy Title & Warm Friendship Subtitle
+  // 5. Calligraphy Title & Warm Friendship Subtitle (without kicker text)
   ctx.textAlign = 'center';
-  ctx.fillStyle = 'rgba(244, 216, 158, 0.85)';
-  ctx.font = '500 18px "Inter", Arial, sans-serif';
-  ctx.fillText(card.kicker, W * 0.5, 248);
-
-  const titleGrad = ctx.createLinearGradient(W * 0.25, 270, W * 0.75, 340);
+  const titleGrad = ctx.createLinearGradient(W * 0.25, 240, W * 0.75, 310);
   titleGrad.addColorStop(0, '#deb467');
   titleGrad.addColorStop(0.5, '#fff4d2');
   titleGrad.addColorStop(1, '#dfb264');
   ctx.fillStyle = titleGrad;
-  ctx.font = '400 88px "Great Vibes", "Cormorant Garamond", Georgia, serif';
-  ctx.fillText(card.title, W * 0.5, 338);
+  ctx.font = '400 90px "Great Vibes", "Cormorant Garamond", Georgia, serif';
+  ctx.fillText(card.title, W * 0.5, 308);
 
   ctx.fillStyle = 'rgba(248, 234, 210, 0.94)';
   ctx.font = 'italic 400 33px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText(card.subtitle, W * 0.5, 392);
+  ctx.fillText(card.subtitle, W * 0.5, 366);
 
   // Diamond divider under header
   ctx.strokeStyle = 'rgba(227, 194, 122, 0.5)';
   ctx.lineWidth = 1.4;
   ctx.beginPath();
-  ctx.moveTo(W * 0.5 - 260, 428);
-  ctx.lineTo(W * 0.5 - 16, 428);
-  ctx.moveTo(W * 0.5 + 16, 428);
-  ctx.lineTo(W * 0.5 + 260, 428);
+  ctx.moveTo(W * 0.5 - 260, 404);
+  ctx.lineTo(W * 0.5 - 16, 404);
+  ctx.moveTo(W * 0.5 + 16, 404);
+  ctx.lineTo(W * 0.5 + 260, 404);
   ctx.stroke();
 
   ctx.fillStyle = '#f0ca80';
   ctx.beginPath();
-  ctx.moveTo(W * 0.5, 420);
-  ctx.lineTo(W * 0.5 + 8, 428);
-  ctx.lineTo(W * 0.5, 436);
-  ctx.lineTo(W * 0.5 - 8, 428);
+  ctx.moveTo(W * 0.5, 396);
+  ctx.lineTo(W * 0.5 + 8, 404);
+  ctx.lineTo(W * 0.5, 412);
+  ctx.lineTo(W * 0.5 - 8, 404);
   ctx.closePath();
   ctx.fill();
 

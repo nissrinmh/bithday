@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import saryNecklaceUrl from '../assets/sary-necklace.png';
 import roseClusterUrl from '../assets/rose-cluster.png';
 import { createCelebrationMessage } from '../services/celebrationMessages';
+import { audioEngine } from '../utils/audioEngine';
 import ElegantCrownSvg from './ElegantCrownSvg';
 import GalleryCard from './GalleryCard';
 import RoseClocheDiorama from './RoseClocheDiorama';
@@ -84,10 +85,17 @@ export default function GalleryStage({
   }, [isActive]);
 
   useEffect(() => {
+    if (!isComposerOpen && recorderRef.current && recorderRef.current.state === 'recording') {
+      recorderRef.current.stop();
+    }
+  }, [isComposerOpen]);
+
+  useEffect(() => {
     return () => {
       if (recorderRef.current && recorderRef.current.state === 'recording') {
         recorderRef.current.stop();
       }
+      audioEngine.setVoiceLock('record', false);
       if (streamRef.current) {
         streamRef.current.getTracks().forEach((tr) => tr.stop());
       }
@@ -188,6 +196,7 @@ export default function GalleryStage({
       return;
     }
 
+    audioEngine.setVoiceLock('record', true);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
@@ -206,6 +215,7 @@ export default function GalleryStage({
         stream.getTracks().forEach((tr) => tr.stop());
         streamRef.current = null;
         setIsRecording(false);
+        audioEngine.setVoiceLock('record', false);
         setVoiceBlob(blob);
         setVoiceUrl((prev) => {
           if (prev) URL.revokeObjectURL(prev);
@@ -218,6 +228,7 @@ export default function GalleryStage({
       setIsRecording(true);
       setSubmitError('');
     } catch {
+      audioEngine.setVoiceLock('record', false);
       setVoiceStatus('🎤 ✗');
     }
   };
@@ -391,8 +402,8 @@ export default function GalleryStage({
 
       <div className="showcase-wax-seal-corner">
         <WaxSealContinueButton
-          label={t.nx.replace(' →', '')}
-          ariaLabel={t.nx}
+          label={t.nx2.replace(' →', '')}
+          ariaLabel={t.nx2}
           onClick={onContinue}
         />
       </div>

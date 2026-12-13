@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { audioEngine } from '../utils/audioEngine';
 
 const WAVE_HEIGHTS = [
   32, 56, 84, 48, 92, 66, 40, 78, 98, 62, 44, 88, 72, 52, 95, 68, 42, 82, 58, 76, 46, 34,
@@ -12,6 +13,7 @@ function formatTime(sec) {
 }
 
 export default function VoiceMessagePlayer({ src, label = 'Message vocal', compact = false }) {
+  const lockId = `play-${useId()}`;
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -29,12 +31,17 @@ export default function VoiceMessagePlayer({ src, label = 'Message vocal', compa
   }, [src]);
 
   useEffect(() => {
+    audioEngine.setVoiceLock(lockId, isPlaying);
+  }, [lockId, isPlaying]);
+
+  useEffect(() => {
     return () => {
+      audioEngine.setVoiceLock(lockId, false);
       if (audioRef.current) {
         audioRef.current.pause();
       }
     };
-  }, []);
+  }, [lockId]);
 
   const togglePlay = async () => {
     const el = audioRef.current;

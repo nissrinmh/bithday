@@ -84,7 +84,16 @@ export default function CakeStage({
     if (cakeDone || micActive) return;
     const ctx = audioEngine.ensureContext();
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+        },
+      });
+      if (ctx.state === 'suspended') {
+        await ctx.resume().catch(() => {});
+      }
       micStreamRef.current = stream;
       const src = ctx.createMediaStreamSource(stream);
       const analyser = ctx.createAnalyser();
@@ -103,10 +112,10 @@ export default function CakeStage({
           sum += val * val;
         }
         const rms = Math.sqrt(sum / data.length);
-        streak = rms > 0.12 ? streak + 1 : Math.max(0, streak - 1);
-        setHoldProgress(Math.min(100, streak * 14));
+        streak = rms > 0.055 ? streak + 1 : Math.max(0, streak - 1);
+        setHoldProgress(Math.min(100, streak * 20));
         onMicLevel(rms);
-        if (streak >= 7) {
+        if (streak >= 5) {
           triggerBlow();
         }
       }, 60);
@@ -137,6 +146,8 @@ export default function CakeStage({
             type="button"
             className="cake-pill-btn cake-pill-hold"
             id="hb"
+            style={{ touchAction: 'none', userSelect: 'none', WebkitUserSelect: 'none' }}
+            onContextMenu={(e) => e.preventDefault()}
             onPointerDown={handleHoldStart}
             onPointerUp={handleHoldEnd}
             onPointerLeave={handleHoldEnd}

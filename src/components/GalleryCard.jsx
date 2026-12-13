@@ -1,4 +1,3 @@
-import ElegantCrownSvg from './ElegantCrownSvg';
 import VoiceMessagePlayer from './VoiceMessagePlayer';
 
 export default function GalleryCard({
@@ -12,9 +11,6 @@ export default function GalleryCard({
     <div className={`msg-pane msg-anim-${slideDir}`}>
       <div className="msg-header">
         <div className="msg-author-group">
-          <span className="msg-crown-badge" aria-hidden="true">
-            <ElegantCrownSvg size={22} />
-          </span>
           <div className="msg-author-title">
             <h3>{message.n}</h3>
             <span className="msg-author-rule" aria-hidden="true" />

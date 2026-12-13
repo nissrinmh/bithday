@@ -11,10 +11,23 @@ export default function HeaderBar({
         <button
           id="snd"
           type="button"
+          className="sound-icon-btn"
           style={musicOn ? { color: 'var(--gold)' } : undefined}
           onClick={onToggleMusic}
+          aria-label={t.music}
+          title={t.music}
         >
-          {t.music}
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+            <path
+              d="M9 18V6.2l9-2V16"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="6.5" cy="18" r="2.5" fill="currentColor" />
+            <circle cx="15.5" cy="16" r="2.5" fill="currentColor" />
+          </svg>
         </button>
         <input
           id="vol"

@@ -344,7 +344,7 @@ export function buildSanctuaryBackdrop() {
 
     const viewH = 2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov) * 0.5);
     const viewW = viewH * camera.aspect;
-    const overscan = 1.035;
+    const overscan = 1.12;
 
     let w;
     let h;
@@ -364,8 +364,11 @@ export function buildSanctuaryBackdrop() {
     airGroup.position.set(0, camera.position.y > 0.5 ? 0.6 : 0, 0);
   };
 
-  const update = (t, dt, pointer) => {
+  const update = (t, dt, pointer, camera = null) => {
     if (!root.visible) return;
+    if (camera) {
+      updateCoverPlacement(camera);
+    }
 
     // Gentle 3D depth undulation on the backdrop silk & subtle pointer parallax
     const pos = bgGeo.attributes.position;

@@ -4,13 +4,11 @@ import { TRANSLATIONS } from './data/i18n';
 import { audioEngine } from './utils/audioEngine';
 import { fetchCelebrationMessages } from './services/celebrationMessages';
 import HeaderBar from './components/HeaderBar';
-import StageDots from './components/StageDots';
 import FloatingEmojis from './components/FloatingEmojis';
 import ThreeScene from './components/ThreeScene';
 import IntroStage from './components/IntroStage';
 import LetterStage from './components/LetterStage';
 import GalleryStage from './components/GalleryStage';
-import RoyalTarotStage from './components/RoyalTarotStage';
 import CakeStage from './components/CakeStage';
 
 export default function App() {
@@ -83,7 +81,7 @@ export default function App() {
 
   const goToStage = useCallback((nextStage) => {
     setUnlocking(false);
-    if (nextStage === 4) {
+    if (nextStage === 3) {
       setCakeDone(false);
       setFinaleVisible(false);
     }
@@ -187,16 +185,12 @@ export default function App() {
       />
 
       <HeaderBar
-        lang={lang}
-        onLangChange={setLang}
         musicOn={musicOn}
         onToggleMusic={handleToggleMusic}
         volume={volume}
         onVolumeChange={handleVolumeChange}
         t={t}
       />
-
-      <StageDots stage={stage} onSelectStage={handleDotSelect} />
 
       <IntroStage
         isActive={stage === 0}
@@ -226,17 +220,9 @@ export default function App() {
         t={t}
       />
 
-      <RoyalTarotStage
-        lang={lang}
-        isActive={stage === 3}
-        onRevealCard={handleRevealTarotCard}
-        onContinue={() => handleContinueStage(4)}
-        t={t}
-      />
-
       <CakeStage
         lang={lang}
-        isActive={stage === 4}
+        isActive={stage === 3}
         cakeDone={cakeDone}
         finaleVisible={finaleVisible}
         onBlowTriggered={handleBlowTriggered}

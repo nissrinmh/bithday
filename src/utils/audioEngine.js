@@ -1,100 +1,113 @@
-// "Happy Birthday / Joyeux Anniversaire" arranged in F Major (3/4 Classical Opera & Gala Waltz).
+import soufflerUrl from '../assets/audio/Souffler.wav';
+import applaudissementsUrl from '../assets/audio/applaudissements.wav';
+
+// "Happy Birthday / Joyeux Anniversaire" arranged in F Major (3/4 Classical Piano & Celesta Gala).
 // Every phrase spans strictly 6 beats (2 measures of 3 beats); the beat-5 anacrusis picks up cleanly into the next bar.
 const BIRTHDAY_OPERA_SCORE = [
   {
-    // Phrase I: (pickup C4-C4) -> D4 C4 F4 | E4 (2 beats) [pickup C4-C4]
     bars: [
-      { bass: 87.31, chord: [174.61, 220.0, 261.63], arp: [174.61, 261.63, 349.23, 440.0] }, // F Major
-      { bass: 130.81, chord: [164.81, 233.08, 261.63], arp: [196.0, 261.63, 329.63, 466.16] }, // C7
+      { bass: 87.31, chord: [174.61, 220.0, 261.63], arp: [174.61, 261.63, 349.23, 440.0] },
+      { bass: 130.81, chord: [164.81, 233.08, 261.63], arp: [196.0, 261.63, 329.63, 466.16] },
     ],
     melody: [
-      { freq: 293.66, beat: 0.0, dur: 0.94 }, // D4
-      { freq: 261.63, beat: 1.0, dur: 0.94 }, // C4
-      { freq: 349.23, beat: 2.0, dur: 0.94 }, // F4
-      { freq: 329.63, beat: 3.0, dur: 1.88 }, // E4
+      { freq: 293.66, beat: 0.0, dur: 0.92 },
+      { freq: 261.63, beat: 1.0, dur: 0.92 },
+      { freq: 349.23, beat: 2.0, dur: 0.92 },
+      { freq: 329.63, beat: 3.0, dur: 1.85 },
     ],
     nextPickup: [261.63, 261.63],
   },
   {
-    // Phrase II: D4 C4 G4 | F4 (2 beats) [pickup C4-C4]
     bars: [
-      { bass: 98.0, chord: [164.81, 233.08, 261.63], arp: [196.0, 233.08, 329.63, 523.25] }, // C7/G
-      { bass: 87.31, chord: [220.0, 261.63, 329.63], arp: [174.61, 261.63, 329.63, 440.0] }, // Fmaj7
+      { bass: 98.0, chord: [164.81, 233.08, 261.63], arp: [196.0, 233.08, 329.63, 523.25] },
+      { bass: 87.31, chord: [220.0, 261.63, 329.63], arp: [174.61, 261.63, 329.63, 440.0] },
     ],
     melody: [
-      { freq: 293.66, beat: 0.0, dur: 0.94 }, // D4
-      { freq: 261.63, beat: 1.0, dur: 0.94 }, // C4
-      { freq: 392.0, beat: 2.0, dur: 0.94 }, // G4
-      { freq: 349.23, beat: 3.0, dur: 1.88 }, // F4
+      { freq: 293.66, beat: 0.0, dur: 0.92 },
+      { freq: 261.63, beat: 1.0, dur: 0.92 },
+      { freq: 392.0, beat: 2.0, dur: 0.92 },
+      { freq: 349.23, beat: 3.0, dur: 1.85 },
     ],
     nextPickup: [261.63, 261.63],
   },
   {
-    // Phrase III (Soaring climax): C5 A4 F4 | E4 D4 [pickup Bb4-Bb4]
     bars: [
-      { bass: 87.31, chord: [220.0, 261.63, 311.13], arp: [174.61, 261.63, 311.13, 440.0] }, // F7
-      { bass: 116.54, chord: [146.83, 174.61, 220.0], arp: [233.08, 293.66, 349.23, 440.0] }, // Bbmaj7
+      { bass: 87.31, chord: [220.0, 261.63, 311.13], arp: [174.61, 261.63, 311.13, 440.0] },
+      { bass: 116.54, chord: [146.83, 174.61, 220.0], arp: [233.08, 293.66, 349.23, 440.0] },
     ],
     melody: [
-      { freq: 523.25, beat: 0.0, dur: 0.94 }, // C5
-      { freq: 440.0, beat: 1.0, dur: 0.94 }, // A4
-      { freq: 349.23, beat: 2.0, dur: 0.94 }, // F4
-      { freq: 329.63, beat: 3.0, dur: 0.94 }, // E4
-      { freq: 293.66, beat: 4.0, dur: 0.96 }, // D4
+      { freq: 523.25, beat: 0.0, dur: 0.92 },
+      { freq: 440.0, beat: 1.0, dur: 0.92 },
+      { freq: 349.23, beat: 2.0, dur: 0.92 },
+      { freq: 329.63, beat: 3.0, dur: 0.92 },
+      { freq: 293.66, beat: 4.0, dur: 0.94 },
     ],
     nextPickup: [466.16, 466.16],
   },
   {
-    // Phrase IV (Cadence): A4 F4 G4 | F4 (2 beats) [pickup C4-C4]
     bars: [
-      { bass: 130.81, chord: [220.0, 261.63, 329.63], arp: [196.0, 233.08, 329.63, 440.0] }, // F/C -> C7
-      { bass: 87.31, chord: [174.61, 220.0, 261.63], arp: [174.61, 220.0, 261.63, 349.23] }, // F Major
+      { bass: 130.81, chord: [220.0, 261.63, 329.63], arp: [196.0, 233.08, 329.63, 440.0] },
+      { bass: 87.31, chord: [174.61, 220.0, 261.63], arp: [174.61, 220.0, 261.63, 349.23] },
     ],
     melody: [
-      { freq: 440.0, beat: 0.0, dur: 0.94 }, // A4
-      { freq: 349.23, beat: 1.0, dur: 0.94 }, // F4
-      { freq: 392.0, beat: 2.0, dur: 0.94 }, // G4
-      { freq: 349.23, beat: 3.0, dur: 1.88 }, // F4
+      { freq: 440.0, beat: 0.0, dur: 0.92 },
+      { freq: 349.23, beat: 1.0, dur: 0.92 },
+      { freq: 392.0, beat: 2.0, dur: 0.92 },
+      { freq: 349.23, beat: 3.0, dur: 1.85 },
     ],
     nextPickup: [261.63, 261.63],
   },
 ];
 
-function createConcertHallIR(ctx, duration = 2.2, decay = 2.8) {
-  const sr = ctx.sampleRate;
-  const len = Math.floor(sr * duration);
-  const buffer = ctx.createBuffer(2, len, sr);
-  for (let ch = 0; ch < 2; ch++) {
-    const data = buffer.getChannelData(ch);
-    let lp = 0;
-    for (let i = 0; i < len; i++) {
-      const env = Math.pow(1 - i / len, decay);
-      const white = Math.random() * 2 - 1;
-      lp = lp * 0.72 + white * 0.28;
-      data[i] = lp * env * 0.6;
-    }
-  }
-  return buffer;
-}
+/**
+ * Adds a wide-band natural palm clap pulse (no narrow ringing Q resonance)
+ * into L/R crowd applause buffers.
+ */
+function addBroadbandClap(left, right, sr, startIdx, centerFreq, gainL, gainR) {
+  const len = left.length;
+  const clapSamples = Math.floor(sr * 0.052);
 
-function createWarmStringWave(ctx) {
-  const imag = new Float32Array([0, 1.0, 0.42, 0.21, 0.1, 0.045, 0.018, 0.007]);
-  const real = new Float32Array(imag.length);
-  return ctx.createPeriodicWave(real, imag);
+  // Wide low-Q bandpass (Q = 0.72) keeps natural skin-slap timbre without hollow ringing
+  const w0 = (2 * Math.PI * centerFreq) / sr;
+  const alpha = Math.sin(w0) / (2 * 0.72);
+  const b0 = alpha / (1 + alpha);
+  const b2 = -b0;
+  const a1 = (-2 * Math.cos(w0)) / (1 + alpha);
+  const a2 = (1 - alpha) / (1 + alpha);
+
+  let x1 = 0;
+  let x2 = 0;
+  let y1 = 0;
+  let y2 = 0;
+
+  for (let k = 0; k < clapSamples && startIdx + k < len; k++) {
+    const t = k / sr;
+    const attack = Math.min(1, t / 0.0025);
+    const body = Math.exp(-t * 54) + 0.38 * Math.exp(-Math.max(0, t - 0.009) * 48);
+    const exc = (Math.random() * 2 - 1) * attack * body;
+
+    const out = b0 * exc + b2 * x2 - a1 * y1 - a2 * y2;
+    x2 = x1;
+    x1 = exc;
+    y2 = y1;
+    y1 = out;
+
+    left[startIdx + k] += out * gainL;
+    right[startIdx + k] += out * gainR;
+  }
 }
 
 class AudioEngine {
   constructor() {
     this.ctx = null;
     this.master = null;
+    this.compressor = null;
     this.mus = null;
     this.operaBus = null;
     this.partyBus = null;
-    this.hallConvolver = null;
-    this.hallMusicSend = null;
-    this.stringWave = null;
     this.resumePromise = Promise.resolve();
 
+    this.voiceLocks = new Set();
     this.musicOn = false;
     this.musicTimer = null;
     this.loopToken = 0;
@@ -110,33 +123,54 @@ class AudioEngine {
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       this.ctx = new AudioCtx();
-      this.stringWave = createWarmStringWave(this.ctx);
 
       this.master = this.ctx.createGain();
       this.master.gain.value = 0.88;
       this.master.connect(this.ctx.destination);
 
+      this.compressor = this.ctx.createDynamicsCompressor();
+      this.compressor.threshold.value = -16;
+      this.compressor.knee.value = 18;
+      this.compressor.ratio.value = 4;
+      this.compressor.attack.value = 0.008;
+      this.compressor.release.value = 0.24;
+      this.compressor.connect(this.master);
+
       this.mus = this.ctx.createGain();
-      this.mus.gain.value = this.volume;
-      this.mus.connect(this.master);
+      this.mus.gain.value = this.voiceLocks.size > 0 ? 0.0001 : this.volume;
+      this.mus.connect(this.compressor);
 
-      this.hallConvolver = this.ctx.createConvolver();
-      this.hallConvolver.buffer = createConcertHallIR(this.ctx, 2.2, 2.8);
+      // Pure noise-free stereo acoustic room warmth (clean early delays + soft air filter)
+      const roomFilter = this.ctx.createBiquadFilter();
+      roomFilter.type = 'lowpass';
+      roomFilter.frequency.value = 1950;
+      roomFilter.connect(this.mus);
 
-      this.hallMusicSend = this.ctx.createGain();
-      this.hallMusicSend.gain.value = 0.44;
-      this.hallConvolver.connect(this.hallMusicSend);
-      this.hallMusicSend.connect(this.mus);
+      const delayL = this.ctx.createDelay(0.1);
+      delayL.delayTime.value = 0.026;
+      const delayR = this.ctx.createDelay(0.1);
+      delayR.delayTime.value = 0.041;
+
+      const roomSend = this.ctx.createGain();
+      roomSend.gain.value = 0.16;
 
       this.operaBus = this.ctx.createGain();
       this.operaBus.gain.value = this.mode === 'opera' ? 1 : 0.0001;
       this.operaBus.connect(this.mus);
-      this.operaBus.connect(this.hallConvolver);
+      this.operaBus.connect(delayL);
+      this.operaBus.connect(delayR);
 
       this.partyBus = this.ctx.createGain();
       this.partyBus.gain.value = this.mode === 'party' ? 1 : 0.0001;
       this.partyBus.connect(this.mus);
-      this.partyBus.connect(this.hallConvolver);
+      this.partyBus.connect(delayL);
+      this.partyBus.connect(delayR);
+
+      delayL.connect(roomSend);
+      delayR.connect(roomSend);
+      roomSend.connect(roomFilter);
+
+      // Reset stage state cleanly
     }
 
     if (this.ctx.state === 'suspended') {
@@ -158,61 +192,84 @@ class AudioEngine {
     }
   }
 
-  tone(freq, startTime, duration, type, volume, dest) {
-    if (!this.ctx) return;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = type;
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.0001, startTime);
-    gain.gain.linearRampToValueAtTime(volume, startTime + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-    osc.connect(gain);
-    gain.connect(dest || this.master);
-    osc.start(startTime);
-    osc.stop(startTime + duration + 0.08);
+  setVoiceLock(key, active) {
+    const hadLock = this.voiceLocks.size > 0;
+    if (active) {
+      this.voiceLocks.add(key);
+    } else {
+      this.voiceLocks.delete(key);
+    }
+    const hasLock = this.voiceLocks.size > 0;
+    if (hadLock === hasLock || !this.ctx || !this.mus) return;
+
+    const now = this.ctx.currentTime;
+    this.mus.gain.cancelScheduledValues(now);
+    this.mus.gain.setValueAtTime(this.mus.gain.value, now);
+
+    if (hasLock) {
+      this.mus.gain.linearRampToValueAtTime(0.0001, now + 0.06);
+    } else {
+      if (this.musicOn) {
+        this.nextBarTime = Math.max(this.nextBarTime, now + 0.16);
+      }
+      this.mus.gain.linearRampToValueAtTime(this.volume, now + 0.35);
+    }
   }
 
-  playOperaString(freq, startTime, duration, volume, dest) {
-    if (!this.ctx || !this.stringWave) return;
-    const lp = this.ctx.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.setValueAtTime(760, startTime);
-    lp.frequency.linearRampToValueAtTime(1180, startTime + Math.min(0.6, duration * 0.45));
-    lp.frequency.linearRampToValueAtTime(720, startTime + duration);
+  /**
+   * Pure velvet low-passed string/cello tone (zero PeriodicWave harmonic buzz).
+   */
+  playWarmPad(freq, startTime, duration, volume, dest) {
+    if (!this.ctx) return;
+    const t0 = Math.max(startTime, this.ctx.currentTime + 0.01);
+    const stopTime = t0 + duration + 0.22;
 
     const env = this.ctx.createGain();
-    const atk = Math.min(0.28, duration * 0.28);
-    env.gain.setValueAtTime(0.0001, startTime);
-    env.gain.linearRampToValueAtTime(volume, startTime + atk);
-    env.gain.linearRampToValueAtTime(volume * 0.78, startTime + duration * 0.78);
-    env.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.24);
+    const atk = Math.min(0.28, duration * 0.32);
+    env.gain.setValueAtTime(0, t0);
+    env.gain.linearRampToValueAtTime(volume, t0 + atk);
+    env.gain.linearRampToValueAtTime(volume * 0.72, t0 + duration * 0.78);
+    env.gain.linearRampToValueAtTime(0, stopTime);
 
-    [-4.5, 4.5].forEach((detuneCents) => {
-      const osc = this.ctx.createOscillator();
-      osc.setPeriodicWave(this.stringWave);
-      osc.frequency.value = freq;
-      osc.detune.value = detuneCents;
-      osc.connect(lp);
-      osc.start(startTime);
-      osc.stop(startTime + duration + 0.3);
-    });
+    const osc1 = this.ctx.createOscillator();
+    osc1.type = 'sine';
+    osc1.frequency.value = freq;
 
-    lp.connect(env);
+    const osc2 = this.ctx.createOscillator();
+    osc2.type = 'sine';
+    osc2.frequency.value = freq * 2;
+    const h2 = this.ctx.createGain();
+    h2.gain.value = 0.14;
+
+    osc1.connect(env);
+    osc2.connect(h2);
+    h2.connect(env);
     env.connect(dest);
+
+    osc1.start(t0);
+    osc2.start(t0);
+    osc1.stop(stopTime + 0.02);
+    osc2.stop(stopTime + 0.02);
   }
 
+  /**
+   * Pure crystalline concert harp / soft piano tone (zero phase modulation glitches).
+   */
   playHarpNote(freq, startTime, duration, volume, dest) {
     if (!this.ctx) return;
-    const filter = this.ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(Math.min(3200, freq * 5), startTime);
-    filter.frequency.exponentialRampToValueAtTime(Math.max(480, freq * 1.4), startTime + duration);
+    const t0 = Math.max(startTime, this.ctx.currentTime + 0.01);
+    const stopTime = t0 + duration + 0.08;
+
+    const lp = this.ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(Math.min(2600, freq * 4), t0);
+    lp.frequency.linearRampToValueAtTime(Math.max(420, freq * 1.4), stopTime);
 
     const env = this.ctx.createGain();
-    env.gain.setValueAtTime(0.0001, startTime);
-    env.gain.linearRampToValueAtTime(volume, startTime + 0.014);
-    env.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    env.gain.setValueAtTime(0, t0);
+    env.gain.linearRampToValueAtTime(volume, t0 + 0.022);
+    env.gain.linearRampToValueAtTime(volume * 0.45, t0 + duration * 0.42);
+    env.gain.linearRampToValueAtTime(0, stopTime);
 
     const osc1 = this.ctx.createOscillator();
     osc1.type = 'triangle';
@@ -222,80 +279,34 @@ class AudioEngine {
     osc2.type = 'sine';
     osc2.frequency.value = freq * 2;
     const h2 = this.ctx.createGain();
-    h2.gain.value = 0.2;
+    h2.gain.value = 0.14;
 
-    osc1.connect(filter);
+    osc1.connect(lp);
     osc2.connect(h2);
-    h2.connect(filter);
-    filter.connect(env);
+    h2.connect(lp);
+    lp.connect(env);
     env.connect(dest);
 
-    osc1.start(startTime);
-    osc2.start(startTime);
-    osc1.stop(startTime + duration + 0.08);
-    osc2.stop(startTime + duration + 0.08);
+    osc1.start(t0);
+    osc2.start(t0);
+    osc1.stop(stopTime + 0.02);
+    osc2.stop(stopTime + 0.02);
   }
 
-  playOperaSoprano(freq, startTime, duration, volume, dest) {
-    if (!this.ctx || !this.stringWave) return;
-    const formant = this.ctx.createBiquadFilter();
-    formant.type = 'lowpass';
-    formant.frequency.value = 1480;
-
-    const chestWarmth = this.ctx.createBiquadFilter();
-    chestWarmth.type = 'peaking';
-    chestWarmth.frequency.value = 690;
-    chestWarmth.Q.value = 1.1;
-    chestWarmth.gain.value = 3.5;
-
-    const env = this.ctx.createGain();
-    const atk = Math.min(0.14, duration * 0.24);
-    env.gain.setValueAtTime(0.0001, startTime);
-    env.gain.linearRampToValueAtTime(volume, startTime + atk);
-    env.gain.linearRampToValueAtTime(volume * 0.84, startTime + duration * 0.78);
-    env.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.16);
-
-    const osc1 = this.ctx.createOscillator();
-    osc1.setPeriodicWave(this.stringWave);
-    osc1.frequency.value = freq;
-
-    const osc2 = this.ctx.createOscillator();
-    osc2.type = 'sine';
-    osc2.frequency.value = freq * 2;
-    const h2 = this.ctx.createGain();
-    h2.gain.value = 0.22;
-
-    const vib = this.ctx.createOscillator();
-    const vibDepth = this.ctx.createGain();
-    vib.type = 'sine';
-    vib.frequency.value = 5.3;
-    vibDepth.gain.setValueAtTime(0, startTime);
-    vibDepth.gain.linearRampToValueAtTime(freq * 0.0065, startTime + Math.min(0.45, duration * 0.55));
-    vib.connect(vibDepth);
-    vibDepth.connect(osc1.frequency);
-    vibDepth.connect(osc2.frequency);
-
-    osc1.connect(formant);
-    osc2.connect(h2);
-    h2.connect(formant);
-    formant.connect(chestWarmth);
-    chestWarmth.connect(env);
-    env.connect(dest);
-
-    osc1.start(startTime);
-    osc2.start(startTime);
-    vib.start(startTime);
-    osc1.stop(startTime + duration + 0.22);
-    osc2.stop(startTime + duration + 0.22);
-    vib.stop(startTime + duration + 0.22);
-  }
-
-  playCelesta(freq, startTime, duration, volume, dest) {
+  /**
+   * Pure singing bell-piano lead voice (silky sine + gentle octave harmonic, zero scratch).
+   */
+  playMelodyVoice(freq, startTime, duration, volume, dest) {
     if (!this.ctx) return;
+    const t0 = Math.max(startTime, this.ctx.currentTime + 0.01);
+    const stopTime = t0 + duration + 0.16;
+
     const env = this.ctx.createGain();
-    env.gain.setValueAtTime(0.0001, startTime);
-    env.gain.linearRampToValueAtTime(volume, startTime + 0.009);
-    env.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    const atk = Math.min(0.06, duration * 0.16);
+    env.gain.setValueAtTime(0, t0);
+    env.gain.linearRampToValueAtTime(volume, t0 + atk);
+    env.gain.linearRampToValueAtTime(volume * 0.68, t0 + duration * 0.65);
+    env.gain.linearRampToValueAtTime(0, stopTime);
 
     const osc1 = this.ctx.createOscillator();
     osc1.type = 'sine';
@@ -311,7 +322,7 @@ class AudioEngine {
     osc3.type = 'sine';
     osc3.frequency.value = freq * 3;
     const h3 = this.ctx.createGain();
-    h3.gain.value = 0.06;
+    h3.gain.value = 0.04;
 
     osc1.connect(env);
     osc2.connect(h2);
@@ -320,22 +331,29 @@ class AudioEngine {
     h3.connect(env);
     env.connect(dest);
 
-    osc1.start(startTime);
-    osc2.start(startTime);
-    osc3.start(startTime);
-    osc1.stop(startTime + duration + 0.06);
-    osc2.stop(startTime + duration + 0.06);
-    osc3.stop(startTime + duration + 0.06);
+    osc1.start(t0);
+    osc2.start(t0);
+    osc3.start(t0);
+    osc1.stop(stopTime + 0.02);
+    osc2.stop(stopTime + 0.02);
+    osc3.stop(stopTime + 0.02);
+  }
+
+  playCelesta(freq, startTime, duration, volume, dest) {
+    this.playMelodyVoice(freq, startTime, duration, volume, dest);
   }
 
   noise(duration, freq, q, volume, dest, startTime = null) {
     if (!this.ctx) return;
-    const t0 = startTime ?? this.ctx.currentTime;
+    const t0 = Math.max(startTime ?? this.ctx.currentTime, this.ctx.currentTime + 0.01);
     const len = Math.max(1, Math.floor(this.ctx.sampleRate * duration));
     const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
     const data = buf.getChannelData(0);
+    let lp = 0;
     for (let i = 0; i < len; i++) {
-      data[i] = Math.random() * 2 - 1;
+      const white = Math.random() * 2 - 1;
+      lp = lp * 0.7 + white * 0.3;
+      data[i] = lp;
     }
     const src = this.ctx.createBufferSource();
     src.buffer = buf;
@@ -344,20 +362,21 @@ class AudioEngine {
     filter.frequency.value = freq;
     filter.Q.value = q;
     const gain = this.ctx.createGain();
-    gain.gain.setValueAtTime(volume, t0);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+    gain.gain.setValueAtTime(0, t0);
+    gain.gain.linearRampToValueAtTime(volume, t0 + 0.018);
+    gain.gain.linearRampToValueAtTime(0, t0 + duration);
     src.connect(filter);
     filter.connect(gain);
-    gain.connect(dest || this.master);
+    gain.connect(dest || this.compressor);
     src.start(t0);
     src.stop(t0 + duration + 0.02);
   }
 
   chime(n = 0) {
     this.whenReady(() => {
-      const t = this.ctx.currentTime + 0.01;
+      const t = this.ctx.currentTime + 0.015;
       [1396.91, 1760.0, 2093.0].forEach((freq, i) => {
-        this.playCelesta(freq * (1 + n * 0.04), t + i * 0.065, 1.35, 0.055, this.master);
+        this.playMelodyVoice(freq * (1 + n * 0.04), t + i * 0.065, 1.3, 0.048, this.compressor);
       });
     });
   }
@@ -369,20 +388,14 @@ class AudioEngine {
   scheduleIntroPickup(startTime, beatSec) {
     const dest = this.mode === 'party' ? this.partyBus : this.operaBus;
     const isParty = this.mode === 'party';
-    // Gentle F major harp roll + Beat-2 anacrusis ("Hap-py") so Beat 1 lands cleanly on time
     [174.61, 261.63, 349.23, 440.0].forEach((f, idx) => {
-      this.playHarpNote(f, startTime + idx * 0.11, 2.1 * beatSec, 0.048, dest);
+      this.playHarpNote(f, startTime + idx * 0.11, 2.0 * beatSec, 0.042, dest);
     });
 
     const pick1 = startTime + 1.0 * beatSec;
     const pick2 = startTime + 1.66 * beatSec;
-    if (isParty) {
-      this.playCelesta(261.63, pick1, 0.62 * beatSec, 0.095, dest);
-      this.playCelesta(261.63, pick2, 0.34 * beatSec, 0.085, dest);
-    } else {
-      this.playOperaSoprano(261.63, pick1, 0.62 * beatSec, 0.078, dest);
-      this.playOperaSoprano(261.63, pick2, 0.34 * beatSec, 0.072, dest);
-    }
+    this.playMelodyVoice(261.63, pick1, 0.62 * beatSec, isParty ? 0.088 : 0.078, dest);
+    this.playMelodyVoice(261.63, pick2, 0.34 * beatSec, isParty ? 0.08 : 0.07, dest);
   }
 
   scheduleScorePhrase(startTime, phraseIdx) {
@@ -391,63 +404,53 @@ class AudioEngine {
     const isParty = this.mode === 'party';
     const dest = isParty ? this.partyBus : this.operaBus;
 
-    // 2 measures (3 beats each = 6 beats total)
     phrase.bars.forEach((bar, barIdx) => {
       const barStart = startTime + barIdx * 3.0 * beatSec;
-      const barDur = 2.88 * beatSec;
+      const barDur = 2.86 * beatSec;
 
-      // Cello bass foundation on beat 1 of each measure
-      this.playOperaString(bar.bass, barStart, barDur, isParty ? 0.12 : 0.145, dest);
+      this.playWarmPad(bar.bass, barStart, barDur, isParty ? 0.095 : 0.115, dest);
 
       if (isParty) {
-        // Viennese 3/4 Gala Waltz chord pulse on beats 2 & 3
         [1.0, 2.0].forEach((wBeat) => {
           bar.chord.forEach((cf) => {
-            this.playHarpNote(cf, barStart + wBeat * beatSec, 0.85 * beatSec, 0.036, dest);
+            this.playHarpNote(cf, barStart + wBeat * beatSec, 0.85 * beatSec, 0.032, dest);
           });
         });
         bar.arp.forEach((af, ai) => {
-          this.playHarpNote(af * 2, barStart + ai * 0.45 * beatSec, 1.3 * beatSec, 0.03, dest);
+          this.playHarpNote(af * 2, barStart + ai * 0.45 * beatSec, 1.3 * beatSec, 0.025, dest);
         });
       } else {
-        // Warm Classical Opera velvet strings & slow concert harp arpeggio
         bar.chord.forEach((cf) => {
-          this.playOperaString(cf, barStart, barDur, 0.036, dest);
+          this.playWarmPad(cf, barStart, barDur, 0.028, dest);
         });
         bar.arp.forEach((af, ai) => {
-          this.playHarpNote(af, barStart + ai * 0.68 * beatSec, 2.2 * beatSec, 0.042, dest);
+          this.playHarpNote(af, barStart + ai * 0.68 * beatSec, 2.2 * beatSec, 0.036, dest);
         });
       }
     });
 
-    // Principal Birthday melody ("Joyeux Anniversaire")
     phrase.melody.forEach(({ freq, beat, dur }) => {
       const nt = startTime + beat * beatSec;
       const nDur = dur * beatSec;
-      if (isParty) {
-        this.playOperaSoprano(freq, nt, nDur, 0.068, dest);
-        this.playCelesta(freq, nt, nDur + 0.3, 0.095, dest);
-      } else {
-        this.playOperaSoprano(freq, nt, nDur, 0.09, dest);
-      }
+      this.playMelodyVoice(freq, nt, nDur + (isParty ? 0.25 : 0.1), isParty ? 0.092 : 0.082, dest);
     });
 
-    // Beat 5 anacrusis ("Hap-py") leading seamlessly into Beat 0 of the following phrase
     const pStart1 = startTime + 5.0 * beatSec;
     const pStart2 = startTime + 5.66 * beatSec;
-    if (isParty) {
-      this.playCelesta(phrase.nextPickup[0], pStart1, 0.62 * beatSec, 0.09, dest);
-      this.playCelesta(phrase.nextPickup[1], pStart2, 0.34 * beatSec, 0.082, dest);
-    } else {
-      this.playOperaSoprano(phrase.nextPickup[0], pStart1, 0.62 * beatSec, 0.075, dest);
-      this.playOperaSoprano(phrase.nextPickup[1], pStart2, 0.34 * beatSec, 0.07, dest);
-    }
+    this.playMelodyVoice(phrase.nextPickup[0], pStart1, 0.62 * beatSec, isParty ? 0.085 : 0.074, dest);
+    this.playMelodyVoice(phrase.nextPickup[1], pStart2, 0.34 * beatSec, isParty ? 0.076 : 0.066, dest);
   }
 
   schedulerTick() {
-    if (!this.musicOn || !this.ctx || this.ctx.state !== 'running') return;
-    const lookahead = 0.24;
-    while (this.nextBarTime < this.ctx.currentTime + lookahead) {
+    if (!this.musicOn || this.voiceLocks.size > 0 || !this.ctx || this.ctx.state !== 'running') {
+      return;
+    }
+    const now = this.ctx.currentTime;
+    if (this.nextBarTime < now + 0.02) {
+      this.nextBarTime = now + 0.06;
+    }
+    const lookahead = 0.36;
+    while (this.nextBarTime < now + lookahead) {
       const beatSec = this.getBeatSec();
       if (this.introNeeded) {
         this.scheduleIntroPickup(this.nextBarTime, beatSec);
@@ -471,15 +474,15 @@ class AudioEngine {
       if (!this.musicOn || token !== this.loopToken) return;
       this.step = 0;
       this.introNeeded = true;
-      this.nextBarTime = this.ctx.currentTime + 0.14;
+      this.nextBarTime = this.ctx.currentTime + 0.16;
       this.schedulerTick();
-      this.musicTimer = setInterval(() => this.schedulerTick(), 25);
+      this.musicTimer = setInterval(() => this.schedulerTick(), 50);
     });
   }
 
   setStage(nextStage) {
     this.stage = nextStage;
-    const nextMode = nextStage === 4 ? 'party' : 'opera';
+    const nextMode = nextStage === 3 ? 'party' : 'opera';
     if (nextMode === this.mode) return;
     this.mode = nextMode;
 
@@ -492,7 +495,7 @@ class AudioEngine {
       this.operaBus.gain.linearRampToValueAtTime(nextMode === 'opera' ? 1 : 0.0001, now + 0.55);
       this.partyBus.gain.linearRampToValueAtTime(nextMode === 'party' ? 1 : 0.0001, now + 0.55);
 
-      if (this.musicOn) {
+      if (this.musicOn && this.voiceLocks.size === 0) {
         this.step = 0;
         this.introNeeded = true;
         this.nextBarTime = now + 0.58;
@@ -515,7 +518,7 @@ class AudioEngine {
 
   setVolume(val) {
     this.volume = val;
-    if (this.mus) {
+    if (this.mus && this.voiceLocks.size === 0) {
       this.mus.gain.value = val;
     }
   }
@@ -526,38 +529,33 @@ class AudioEngine {
 
   playMaskHover() {
     if (this.isRunning()) {
-      this.playHarpNote(1046.5, this.ctx.currentTime + 0.01, 1.1, 0.03, this.master);
-      this.playHarpNote(1396.91, this.ctx.currentTime + 0.08, 1.1, 0.025, this.master);
+      this.playHarpNote(1046.5, this.ctx.currentTime + 0.015, 1.0, 0.026, this.compressor);
+      this.playHarpNote(1396.91, this.ctx.currentTime + 0.085, 1.0, 0.02, this.compressor);
     }
   }
 
   playUnlock() {
     this.whenReady(() => {
       const t = this.ctx.currentTime + 0.02;
-      // Soft satin curtain brush + synchronized F-major harp shimmer (no JS timeout drift)
-      this.noise(0.55, 1900, 1.8, 0.055, this.master, t);
+      this.noise(0.5, 1800, 1.6, 0.04, this.compressor, t);
       [349.23, 523.25, 698.46, 880.0, 1046.5].forEach((freq, i) => {
-        this.playHarpNote(freq, t + i * 0.07, 1.5, 0.048, this.master);
+        this.playHarpNote(freq, t + i * 0.07, 1.4, 0.042, this.compressor);
       });
     });
   }
 
   playSealBreak() {
     this.whenReady(() => {
-      const t = this.ctx.currentTime + 0.01;
-      this.noise(0.2, 460, 1.4, 0.22, this.master, t);
-      this.playHarpNote(349.23, t + 0.04, 1.3, 0.06, this.master);
-      this.playHarpNote(523.25, t + 0.11, 1.3, 0.055, this.master);
+      const t = this.ctx.currentTime + 0.015;
+      this.noise(0.2, 460, 1.4, 0.16, this.compressor, t);
+      this.playHarpNote(349.23, t + 0.04, 1.2, 0.05, this.compressor);
+      this.playHarpNote(523.25, t + 0.11, 1.2, 0.045, this.compressor);
     });
   }
 
-  /**
-   * Dry, crisp acoustic paper page-turn foley using differentiated fiber crackles
-   * and high-frequency paper resonances (no low-mid wind sweep).
-   */
   playPageTurn(direction = 'next') {
     this.whenReady(() => {
-      const now = this.ctx.currentTime + 0.01;
+      const now = this.ctx.currentTime + 0.015;
       const dur = 0.44;
       const sr = this.ctx.sampleRate;
       const len = Math.floor(sr * dur);
@@ -602,20 +600,15 @@ class AudioEngine {
       paperFormant.frequency.linearRampToValueAtTime(2600, now + dur);
       paperFormant.Q.value = 0.75;
 
-      const airSheen = this.ctx.createBiquadFilter();
-      airSheen.type = 'peaking';
-      airSheen.frequency.value = 6200;
-      airSheen.Q.value = 1.2;
-      airSheen.gain.value = 4.5;
-
       const outGain = this.ctx.createGain();
-      outGain.gain.value = 0.42;
+      outGain.gain.setValueAtTime(0, now);
+      outGain.gain.linearRampToValueAtTime(0.36, now + 0.03);
+      outGain.gain.linearRampToValueAtTime(0, now + dur);
 
       src.connect(hp);
       hp.connect(paperFormant);
-      paperFormant.connect(airSheen);
-      airSheen.connect(outGain);
-      outGain.connect(this.master);
+      paperFormant.connect(outGain);
+      outGain.connect(this.compressor);
 
       src.start(now);
       src.stop(now + dur + 0.02);
@@ -623,180 +616,46 @@ class AudioEngine {
   }
 
   /**
-   * Realistic soft breathy candle-blow swoop followed by a tiny wick extinguish puff.
+   * Play custom candle-blow WAV sound when a candle is extinguished.
    */
-  playCandleBlow(index) {
-    this.whenReady(() => {
-      const ctx = this.ctx;
-      const now = ctx.currentTime + 0.01;
-      const sr = ctx.sampleRate;
-      const dur = 0.30;
-      const len = Math.floor(sr * dur);
-      const buf = ctx.createBuffer(1, len, sr);
-      const data = buf.getChannelData(0);
-
-      let lp = 0;
-      for (let i = 0; i < len; i++) {
-        const u = i / len;
-        // Soft natural breath swell then smooth drop
-        const breathEnv = Math.sin(u * Math.PI) * Math.pow(1 - u, 0.45);
-        const white = Math.random() * 2 - 1;
-        lp = lp * 0.82 + white * 0.18;
-        data[i] = lp * breathEnv;
-      }
-
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-
-      const bp = ctx.createBiquadFilter();
-      bp.type = 'bandpass';
-      const baseFreq = 520 - (index % 3) * 35;
-      bp.frequency.setValueAtTime(baseFreq, now);
-      bp.frequency.exponentialRampToValueAtTime(210, now + dur);
-      bp.Q.value = 1.1;
-
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.42, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-      src.connect(bp);
-      bp.connect(gain);
-      gain.connect(this.master);
-      src.start(now);
-      src.stop(now + dur + 0.02);
-
-      // Subtle hot-wick "ffft" extinguish puff near end of breath
-      const puffT = now + 0.14;
-      const puffDur = 0.065;
-      const pLen = Math.floor(sr * puffDur);
-      const pBuf = ctx.createBuffer(1, pLen, sr);
-      const pData = pBuf.getChannelData(0);
-      for (let i = 0; i < pLen; i++) {
-        const u = i / pLen;
-        pData[i] = (Math.random() * 2 - 1) * Math.pow(1 - u, 2.2);
-      }
-      const pSrc = ctx.createBufferSource();
-      pSrc.buffer = pBuf;
-      const pFilter = ctx.createBiquadFilter();
-      pFilter.type = 'bandpass';
-      pFilter.frequency.value = 2400;
-      pFilter.Q.value = 1.4;
-      const pGain = ctx.createGain();
-      pGain.gain.value = 0.085;
-
-      pSrc.connect(pFilter);
-      pFilter.connect(pGain);
-      pGain.connect(this.master);
-      pSrc.start(puffT);
-      pSrc.stop(puffT + puffDur + 0.01);
-    });
+  playCandleBlow() {
+    if (this.muted) return;
+    try {
+      const audio = new Audio(soufflerUrl);
+      audio.volume = Math.min(1, Math.max(0, (this.volume ?? 0.5) * 1.4));
+      audio.play().catch(() => {});
+    } catch {
+      // ignore playback errors
+    }
   }
 
-  playApplause(duration = 4.8) {
-    this.whenReady(() => {
-      const ctx = this.ctx;
-      const now = ctx.currentTime + 0.02;
-      const sr = ctx.sampleRate;
-      const len = Math.floor(sr * duration);
-      const buf = ctx.createBuffer(2, len, sr);
-      const left = buf.getChannelData(0);
-      const right = buf.getChannelData(1);
+  /**
+   * Play custom applause WAV sound when all candles are extinguished,
+   * gently ducking the background music while applause plays.
+   */
+  playApplause(duration = 4.6) {
+    if (this.muted) return;
+    try {
+      const audio = new Audio(applaudissementsUrl);
+      audio.volume = Math.min(1, Math.max(0, (this.volume ?? 0.5) * 1.5));
+      audio.play().catch(() => {});
 
-      // Dense overlapping warm ballroom hand-claps across L/R stereo field
-      const totalClaps = Math.floor(duration * 190);
-      for (let c = 0; c < totalClaps; c++) {
-        const u = Math.random();
-        const tSec = Math.pow(u, 0.88) * (duration - 0.18);
-        const startIdx = Math.floor(tSec * sr);
-        const clapLen = Math.floor((0.032 + Math.random() * 0.034) * sr);
-        const envScale =
-          Math.min(1, tSec / 0.35) * Math.pow(Math.max(0, 1 - tSec / duration), 1.15);
-
-        const pan = Math.random();
-        const gainL = (1 - pan * 0.65) * (0.45 + Math.random() * 0.45) * envScale;
-        const gainR = (0.35 + pan * 0.65) * (0.45 + Math.random() * 0.45) * envScale;
-
-        let lp = 0;
-        const tone = 0.28 + Math.random() * 0.45;
-        for (let k = 0; k < clapLen && startIdx + k < len; k++) {
-          const decay = Math.exp((-k / sr) * (58 + Math.random() * 35));
-          const white = Math.random() * 2 - 1;
-          lp = lp * (1 - tone) + white * tone;
-          const sample = (white * 0.55 + lp * 0.45) * decay;
-          left[startIdx + k] += sample * gainL;
-          right[startIdx + k] += sample * gainR;
-        }
-      }
-
-      // Normalize buffer peak cleanly so applause has crisp presence without clipping
-      let peak = 0;
-      for (let i = 0; i < len; i += 2) {
-        const aL = Math.abs(left[i]);
-        const aR = Math.abs(right[i]);
-        if (aL > peak) peak = aL;
-        if (aR > peak) peak = aR;
-      }
-      if (peak > 0.01) {
-        const norm = 0.88 / peak;
-        for (let i = 0; i < len; i++) {
-          left[i] *= norm;
-          right[i] *= norm;
-        }
-      }
-
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-
-      const hp = ctx.createBiquadFilter();
-      hp.type = 'highpass';
-      hp.frequency.value = 420;
-
-      const body = ctx.createBiquadFilter();
-      body.type = 'peaking';
-      body.frequency.value = 1850;
-      body.Q.value = 0.7;
-      body.gain.value = 5.5;
-
-      const lp = ctx.createBiquadFilter();
-      lp.type = 'lowpass';
-      lp.frequency.value = 5200;
-
-      const applauseGain = ctx.createGain();
-      applauseGain.gain.setValueAtTime(0.001, now);
-      applauseGain.gain.linearRampToValueAtTime(0.95, now + 0.35);
-      applauseGain.gain.setValueAtTime(0.95, now + 2.3);
-      applauseGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-      src.connect(hp);
-      hp.connect(body);
-      body.connect(lp);
-      lp.connect(applauseGain);
-      applauseGain.connect(this.master);
-
-      // Temporarily duck background music slightly so applause stands out clearly
-      if (this.mus && this.musicOn) {
+      if (this.ctx && this.mus && this.musicOn && this.voiceLocks.size === 0) {
+        const now = this.ctx.currentTime + 0.02;
         const curVol = this.volume;
         this.mus.gain.cancelScheduledValues(now);
         this.mus.gain.setValueAtTime(this.mus.gain.value, now);
-        this.mus.gain.linearRampToValueAtTime(curVol * 0.42, now + 0.35);
-        this.mus.gain.setValueAtTime(curVol * 0.42, now + 2.8);
-        this.mus.gain.linearRampToValueAtTime(curVol, now + duration);
+        this.mus.gain.linearRampToValueAtTime(curVol * 0.14, now + 0.25);
+        this.mus.gain.setValueAtTime(curVol * 0.14, now + Math.max(0.5, duration - 1.2));
+        this.mus.gain.linearRampToValueAtTime(curVol, now + duration + 0.3);
       }
-
-      src.start(now);
-      src.stop(now + duration + 0.05);
-    });
+    } catch {
+      // ignore playback errors
+    }
   }
 
   playCelebrationChord() {
-    this.playApplause(4.8);
-    this.whenReady(() => {
-      const t = this.ctx.currentTime + 0.04;
-      [349.23, 440.0, 523.25, 698.46, 880.0, 1046.5, 1396.91].forEach((freq, i) => {
-        this.playCelesta(freq, t + i * 0.08, 2.4, 0.075, this.master);
-      });
-    });
+    this.playApplause(4.6);
   }
 }
 

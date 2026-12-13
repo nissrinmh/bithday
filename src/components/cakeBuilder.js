@@ -15,29 +15,24 @@ function clamp(val, min, max) {
  * crimson bow, crown, and circular marble stand of royal-cake.png.
  */
 function getCakeSurfaceZ(u, v) {
-  const nx = (u - 0.5) * 2; // -1..1 across texture width
+  const nx = (u - 0.5) * 2;
 
   let tierHalfNorm = 0.92;
   let maxDepth = 0.54;
 
   if (v < 0.25) {
-    // Circular marble platter & pedestal foot
     tierHalfNorm = 0.96;
     maxDepth = 0.62;
   } else if (v < 0.48) {
-    // Bottom tier + satin bow zone
     tierHalfNorm = 0.74;
     maxDepth = 0.52;
   } else if (v < 0.68) {
-    // Middle tier + 'S' monogram zone
     tierHalfNorm = 0.56;
     maxDepth = 0.42;
   } else if (v < 0.85) {
-    // Top tier + pearl swags
     tierHalfNorm = 0.44;
     maxDepth = 0.34;
   } else {
-    // Crown & flanking taper candles
     tierHalfNorm = 0.34;
     maxDepth = 0.24;
   }
@@ -45,16 +40,16 @@ function getCakeSurfaceZ(u, v) {
   const ratio = clamp(Math.abs(nx) / tierHalfNorm, 0, 1);
   let z = maxDepth * Math.sqrt(Math.max(0.02, 1 - ratio * ratio * 0.92));
 
-  // Soft forward relief for the crimson satin bow (center of tier 1)
-  if (v >= 0.20 && v <= 0.44 && Math.abs(nx) < 0.36) {
-    const bowMask = Math.cos((Math.abs(nx) / 0.36) * Math.PI * 0.5) *
-      Math.sin(((v - 0.20) / 0.24) * Math.PI);
+  if (v >= 0.2 && v <= 0.44 && Math.abs(nx) < 0.36) {
+    const bowMask =
+      Math.cos((Math.abs(nx) / 0.36) * Math.PI * 0.5) *
+      Math.sin(((v - 0.2) / 0.24) * Math.PI);
     z += 0.08 * bowMask;
   }
 
-  // Subtle forward relief for the embossed gold 'S' medallion (center of tier 2)
   if (v >= 0.48 && v <= 0.64 && Math.abs(nx) < 0.16) {
-    const sMask = Math.cos((Math.abs(nx) / 0.16) * Math.PI * 0.5) *
+    const sMask =
+      Math.cos((Math.abs(nx) / 0.16) * Math.PI * 0.5) *
       Math.sin(((v - 0.48) / 0.16) * Math.PI);
     z += 0.035 * sMask;
   }
@@ -107,7 +102,6 @@ function createGoldenStardustSpiral(flameTexture) {
   const ribbonGeos = [];
   const ribbonMats = [];
 
-  // Two sleek luminous golden ribbons orbiting smoothly around the 3D cake volume
   [0, Math.PI].forEach((phaseOffset, idx) => {
     const pts = [];
     const steps = 72;
@@ -133,7 +127,6 @@ function createGoldenStardustSpiral(flameTexture) {
     spiralGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
   });
 
-  // Fine shimmering micro-starlight sparkles hugging the golden curves
   const totalPoints = 150;
   const positions = new Float32Array(totalPoints * 3);
   const colors = new Float32Array(totalPoints * 3);
@@ -213,7 +206,6 @@ export function buildRoyalBirthdayCake(_materials, flameTexture, envTexture) {
   const cakeMesh = new THREE.Mesh(cakeGeo, cakeMat);
   cake.add(cakeMesh);
 
-  // Exact UV positions of the 6 candle wicks in royal-cake.png
   const candleWicksUv = [
     [0.3288, 0.969],
     [0.3505, 0.969],
@@ -237,13 +229,12 @@ export function buildRoyalBirthdayCake(_materials, flameTexture, envTexture) {
       })
     );
     flame.position.set(x, y, z);
-    flame.scale.set(0.24, 0.40, 1);
+    flame.scale.set(0.24, 0.4, 1);
     cake.add(flame);
 
     return { f: flame, lit: true, ph: idx * 1.4 + Math.random() * 2 };
   });
 
-  // Warm ambient glow behind crown & interactive candle point light
   const halo = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: flameTexture,
@@ -265,7 +256,6 @@ export function buildRoyalBirthdayCake(_materials, flameTexture, envTexture) {
   const { spiralGroup, disposeSpiral } = createGoldenStardustSpiral(flameTexture);
   cake.add(spiralGroup);
 
-  // Center enlarged cake cleanly above the bottom action pills
   cake.position.y = 0.16;
   cake.visible = false;
 
