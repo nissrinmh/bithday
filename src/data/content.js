@@ -1,25 +1,4 @@
-export const INITIAL_MESSAGES = [
-  {
-    n: 'Léa',
-    fr: 'Tu es la première personne que j’appelle quand tout va bien, et la première qui répond quand rien ne va. Merci d’être toi.',
-    en: 'You’re the first person I call when all is well, and the first to pick up when it isn’t. Thank you for being you.',
-  },
-  {
-    n: 'Karim',
-    fr: 'Sans toi le groupe n’a ni cap ni éclats de rire. Ta place est ici, intacte.',
-    en: 'Without you the group has no compass and no laughter. Your seat is right here, untouched.',
-  },
-  {
-    n: 'Inès',
-    fr: 'Prends ton temps, Aristocrate. On sera là, avec du thé et zéro question.',
-    en: 'Take your time, Aristocrat. We’ll be here, with tea and zero questions.',
-  },
-  {
-    n: 'Yanis',
-    fr: 'Ton humour me manque. Reviens quand tu veux, je garde les meilleures blagues pour toi.',
-    en: 'I miss your humour. Come back whenever you like, I’m saving the best jokes for you.',
-  },
-];
+export const INITIAL_MESSAGES = [];
 
 export const INITIAL_MEMORIES = [
   {

@@ -124,7 +124,6 @@ export default function App() {
 
   const handleContinueStage = (nextStage) => {
     audioEngine.ensureContext();
-    audioEngine.chime();
     goToStage(nextStage);
   };
 
